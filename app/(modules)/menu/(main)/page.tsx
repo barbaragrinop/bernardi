@@ -12,7 +12,12 @@ export default function MenuPage() {
       <div className="flex flex-col gap-10">
         <Sections.Hero />
         <Sections.TopDishes />
-        <Button.Primary icon={<Icon name="bag" />} fullWidth size="lg">
+        <Button.Primary 
+          icon={<Icon name="bag" />} 
+          fullWidth 
+          size="lg"
+          href="/menu/acesso-cliente"
+        >
           Fazer meu pedido
         </Button.Primary>
         <Sections.Steps />

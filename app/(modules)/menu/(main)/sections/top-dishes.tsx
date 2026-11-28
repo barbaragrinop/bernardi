@@ -10,7 +10,7 @@ interface TopDish {
   image: string; 
 }
 const topDishes: TopDish[] = [
-  { id: 1, name: "Frango à Parmegiana", description: "Arroz, feijão, fritas e salada", small: 24, large: 28, image: "" },
+  { id: 1, name: "Frango à Parmegiana", description: "Arroz, feijão, fritas e salada", small: 24, large: 28, image: "/images/cardapio/frango-parmegiana.jpeg" },
   { id: 2, name: "Frango empanado", description: "Arroz, feijão, purê e salada", small: 22, large: 24, image: "" },
   { id: 3, name: "Churrasco misto", description: "Arroz, feijão, farofa e vinagrete", small: null, large: 28, image: "" },
 ];

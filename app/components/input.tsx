@@ -9,10 +9,12 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   error?: string;
   prefix?: ReactNode;
   mask?: Mask;
+  /** Classes extras para o texto digitado (ex.: "text-[22px] font-semibold"). */
+  inputClassName?: string;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hint, error, prefix, mask, id, className = "", required, onChange, maxLength, inputMode, ...rest },
+  { label, hint, error, prefix, mask, inputClassName = "", id, className = "", required, onChange, maxLength, inputMode, ...rest },
   ref,
 ) {
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -29,7 +31,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   return (
     <div className={`flex w-full flex-col gap-1.5 ${className}`}>
-      <label htmlFor={inputId} className="font-[family-name:var(--font-heading)] text-base font-semibold text-[var(--text)]">
+      <label
+        htmlFor={inputId}
+        className={`font-[family-name:var(--font-heading)] text-base font-semibold ${error ? "text-[var(--danger)]" : "text-[var(--text)]"}`}
+      >
         {label}
         {required && (
           <span aria-hidden="true" className="text-[var(--danger)]">
@@ -60,7 +65,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           onChange={handleChange}
           maxLength={maxLength ?? maskLength}
           inputMode={inputMode ?? (mask && isNumericMask(mask) ? "numeric" : undefined)}
-          className="h-11 min-w-0 flex-1 bg-transparent text-[length:inherit] text-[var(--text)] outline-none placeholder:text-[var(--text-muted)] placeholder:opacity-70 disabled:cursor-not-allowed disabled:opacity-60"
+          className={`h-11 min-w-0 flex-1 bg-transparent text-[length:inherit] text-[var(--text)] outline-none placeholder:text-[var(--text-muted)] placeholder:opacity-70 disabled:cursor-not-allowed disabled:opacity-60 ${inputClassName}`}
           {...rest}
         />
       </div>

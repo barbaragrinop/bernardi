@@ -39,6 +39,7 @@ export const isNumericMask = (mask: Mask) =>
 
 export const masks = {
   phone: ["(99) 9999-9999", "(99) 99999-9999"],
+  mobile: "(99) 99999-9999", // só celular: DDD + 9 dígitos
   cpf: "999.999.999-99",
   cnpj: "99.999.999/9999-99",
   cep: "99999-999",

@@ -1,4 +1,4 @@
-import MenuPage from "./(modules)/menu/page";
+import MenuPage from "./(modules)/menu/(main)/page";
 
 export default function Home() {
   return (

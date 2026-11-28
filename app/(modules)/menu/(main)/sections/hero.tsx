@@ -1,7 +1,7 @@
 import { ClockIcon, PotIcon, StarIcon, StoreIcon } from "@/app/components/Icons";
 import Image from "next/image";
 
-const HERO_IMAGE = "";
+const HERO_IMAGE = "/images/cardapio/feijoada.png";
 const STARTING_PRICE = 22;
 
 export function HeroSection() {
