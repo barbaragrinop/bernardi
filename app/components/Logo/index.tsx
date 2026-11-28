@@ -1,21 +1,41 @@
 import Image from "next/image";
+import { ImageIcon } from "../Icons";
 
 interface LogoProps {
-  /** Caminho da imagem em /public sem src, mostra o espaço reservado */
+  /** Caminho da imagem em /public. Sem src (ou vazio), mostra o espaço reservado. */
   src?: string;
   alt?: string;
+  /** Lado do quadrado, em px. */
+  size?: number;
+  className?: string;
 }
 
-/** Logo da loja ocupa 120×48. */
-export function Logo({ src, alt = "Logo" }: LogoProps) {
-  if (src) {
-    return <Image src={src} alt={alt} width={120} height={48} className="h-12 w-[120px] object-contain" priority />;
+/** Logo da loja, quadrado com cantos arredondados. */
+export function Logo({ src, alt = "Logo da loja", size = 56, className = "" }: LogoProps) {
+  // sem logo definida: quadrado tracejado com ícone de imagem
+  if (!src) {
+    return (
+      <div
+        role="img"
+        aria-label="Loja sem logo"
+        title="Nenhuma logo definida"
+        style={{ width: size, height: size }}
+        className={`grid shrink-0 place-items-center rounded-2xl border-2 border-dashed border-border bg-soft text-muted ${className}`}
+      >
+        <ImageIcon size={Math.round(size * 0.45)} />
+      </div>
+    );
   }
 
   return (
-    <div className="flex h-12 w-[120px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-brand bg-warning-bg leading-tight">
-      <span className="font-display text-sm font-bold text-brand-deep">SEU LOGO</span>
-      <span className="text-[11px] text-muted">espaço de 120×48</span>
-    </div>
+    <Image
+      src={src}
+      alt={alt}
+      width={size}
+      height={size}
+      priority
+      style={{ width: size, height: size }}
+      className={`shrink-0 rounded-2xl object-cover ${className}`}
+    />
   );
 }

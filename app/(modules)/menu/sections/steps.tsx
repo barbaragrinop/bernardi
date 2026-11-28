@@ -27,7 +27,7 @@ function StepCard({ step }: { step: Step }) {
 
 export function StepsSection() {
   return (
-    <section className="mt-10 ">
+    <section>
       <h2 className="font-[family-name:var(--font-heading)] text-[24px] font-bold">Pedir é fácil</h2>
       <ol className="mt-4 grid gap-3">
         {steps.map((step) => (

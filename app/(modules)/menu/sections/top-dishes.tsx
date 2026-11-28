@@ -57,7 +57,7 @@ function TopDishCard({ dish, rank }: { dish: TopDish; rank: number }) {
 
 export function TopDishesSection() {
   return (
-    <section className="-mx-5 mt-9">
+    <section className="-mx-5">
       <div className="px-5">
         <h2 className="font-[family-name:var(--font-heading)] text-[24px] font-bold">Mais pedidos</h2>
         <p className="text-sm text-[var(--text-muted)]">Os preferidos dos nossos clientes</p>

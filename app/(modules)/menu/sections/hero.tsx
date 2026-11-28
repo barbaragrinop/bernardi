@@ -6,7 +6,8 @@ const STARTING_PRICE = 22;
 
 export function HeroSection() {
   return (
-       <section className="relative mt-3 overflow-hidden rounded-[32px] bg-[var(--hero)] text-[var(--hero-text)]">
+       // isolate: faz o Safari recortar o brilho com blur dentro do cartão
+       <section className="relative isolate mt-3 overflow-hidden rounded-[32px] bg-[var(--hero)] text-[var(--hero-text)]">
         {/* brilho amarelo de fundo */}
         <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[var(--brand)] opacity-40 blur-3xl" />
 
